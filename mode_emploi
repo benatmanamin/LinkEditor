@@ -1,0 +1,44 @@
+Compilation du code source du projet:
+Il faut avoir automake d'installer: 
+sudo apt install build-essential
+sudo apt install autoconf automake libtool
+
+-configurer et compiler: ./compil.sh
+le scipt d'execution contient:
+make distclean
+autoreconf -vif
+autoreconf -vif Examples fusion
+./configure
+make
+
+execution:
+
+-Affichage: ./Read option fichier
+
+option:
+-h: affiche header 
+-S: affiche Sections
+-x section : afficher contenu de la section
+-s: affiche table des symboles
+-r: affiche table de réimplantation
+
+test phase 1: ./test/automated_testing.sh num
+num: 1: test affichage header
+     2: test affichage table section
+     3: test affichage contenu de section
+     4: test affichage table des symboles
+     5: test affichage table des reimplantation
+     vide: test tout (1 puis 2 puis ... puis 5)
+     
+Fusion: ./Write fichier1 fichier2 resultat
+si un des fichier contient main il faut le passer comme premier parametre
+
+pour tester avec la phase 2 voici un exemple sur notre projet:
+./Write  ./little_endian/affiche_table_sections.o  ./little_endian/affiche_entete.o 
+./Write ./write_out.o ./little_endian/affiche_sections.o
+./Write ./write_out.o ./little_endian/afficheTdS.o
+./Write ./write_out.o ./little_endian/Utils.o
+arm-linux-gnueabi-gcc -static -o write_out write_out.o
+qemu-arm ./write_out ./echantillons_elf/e1.o
+
+
